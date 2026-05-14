@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رخصة ببجي - النسخة الاحترافية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&family=Orbitron:wght@900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --gold: #ffcc00;
+            --gold-gradient: linear-gradient(90deg, #b8860b, #ffd700, #b8860b);
+        }
+
+        body {
+            background: radial-gradient(circle at center, #1a1a1a, #000);
+            color: #fff;
+            font-family: 'Tajawal', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .controls {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .input-warning {
+            background: rgba(255, 204, 0, 0.1);
+            border: 1px solid var(--gold);
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 13px;
+            color: var(--gold);
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .lang-selector {
+            display: flex;
+            gap: 20px;
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 1px dashed var(--gold);
+        }
+        .lang-selector label { font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+
+        .input-group { margin-bottom: 15px; }
+        .input-group label { display: block; font-size: 13px; color: var(--gold); margin-bottom: 5px; font-weight: bold; }
+        .input-group input {
+            width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #333; background: #000; color: #fff; box-sizing: border-box;
+        }
+
+        .card-frame {
+            background: #0a0a0a;
+            width: 550px;
+            height: 340px;
+            border-radius: 15px;
+            border: 2px solid var(--gold);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-stripe {
+            background: var(--gold-gradient); height: 45px; display: flex; align-items: center; justify-content: center;
+        }
+        .header-stripe h2 { margin: 0; color: #000; font-weight: 900; font-size: 22px; }
+
+        .body-content { padding: 25px 35px; display: flex; justify-content: space-between; }
+        .data-section { width: 65%; }
+
+        .row-top { display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255, 204, 0, 0.2); padding-bottom: 10px; margin-bottom: 20px; }
+        .item { margin-bottom: 12px; }
+        .item span { display: block; font-size: 10px; color: #777; font-weight: 700; }
+        .item strong { font-size: 19px; color: #fff; font-weight: 900; min-height: 24px; display: block; }
+
+        .bottom-seal {
+            position: absolute; bottom: 60px; left: 35px;
+            width: 110px; height: 110px;
+            border: 4px double var(--gold);
+            border-radius: 50%;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            background: rgba(255, 204, 0, 0.03);
+            transform: rotate(-15deg);
+            display: none;
+        }
+        .bottom-seal div { line-height: 1.2; text-align: center; }
+
+        .warning-footer {
+            position: absolute; bottom: 0; width: 100%; background: rgba(255, 204, 0, 0.08);
+            padding: 10px 0; text-align: center; font-size: 11px; color: #ddd; border-top: 1px solid rgba(255, 204, 0, 0.2);
+        }
+
+        #save-btn {
+            width: 100%; padding: 15px; background: var(--gold-gradient); border: none; border-radius: 12px;
+            font-weight: 900; font-size: 18px; cursor: pointer; margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 style="color: var(--gold); font-family: 'Orbitron';">بطاقة لاعب معتمد</h1>
+
+    <div class="container">
+        <div class="controls">
+            <div class="input-warning">
+                ⚠️ تنبيه: رقم الهوية المقصود فيه هو ايدي (ID) حسابك في ببجي.
+            </div>
+
+            <label style="color: var(--gold); font-weight: bold; display: block; margin-bottom: 10px;">اختر لغة الختم:</label>
+            <div class="lang-selector">
+                <label><input type="radio" name="sealLang" value="ar" onchange="draw()"> الختم بالعربي</label>
+                <label><input type="radio" name="sealLang" value="en" onchange="draw()" checked> الختم بالإنجليزي</label>
+            </div>
+
+            <div class="input-group"><label>الاسم الكامل</label><input type="text" id="iName" oninput="draw()" placeholder="أدخل اسمك هنا"></div>
+            <div class="input-group"><label>تاريخ الإصدار</label><input type="text" id="iDate" oninput="draw()" placeholder="مثال: 2026/05/14"></div>
+            <div class="input-group"><label>الجنسية</label><input type="text" id="iNat" oninput="draw()" placeholder="مثال: سعودي"></div>
+            <div class="input-group"><label>اسم المستخدم</label><input type="text" id="iUser" oninput="draw()" placeholder="أدخل اليوزر"></div>
+            <div class="input-group"><label>معرف الهوية (ID)</label><input type="text" id="iID" oninput="draw()" placeholder="أدخل الـ ID الخاص بببجي"></div>
+            <button id="save-btn" onclick="download()">حفظ البطاقة النهائية</button>
+        </div>
+
+        <div id="capture">
+            <div class="card-frame">
+                <div class="header-stripe"><h2>رخصة لاعب معتمد</h2></div>
+                <div class="body-content">
+                    <div class="data-section">
+                        <div class="row-top">
+                            <div class="item"><span>PLAYER NAME / الاسم</span><strong id="oName"></strong></div>
+                            <div class="item" style="text-align: left;"><span>DATE / التاريخ</span><strong id="oDate" style="color: var(--gold);"></strong></div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div class="item"><span>NATIONALITY / الجنسية</span><strong id="oNat"></strong></div>
+                            <div class="item"><span>USERNAME / اليوزر</span><strong id="oUser"></strong></div>
+                        </div>
+                        <div class="item" style="margin-top: 10px;"><span>IDENTITY ID / معرف الهوية</span><strong id="oID"></strong></div>
+                    </div>
+
+                    <div class="bottom-seal" id="seal">
+                        <div id="sealText"></div>
+                    </div>
+                </div>
+                <div class="warning-footer">
+                    ⚠️ تنبيه: يرجى عدم الاقتراب أو التعرض لصاحب البطاقة. رخصة معتمدة للمواجهة الفردية والجماعية
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function draw() {
+            const name = document.getElementById('iName').value;
+            const date = document.getElementById('iDate').value;
+            const nat = document.getElementById('iNat').value;
+            const user = document.getElementById('iUser').value;
+            const id = document.getElementById('iID').value;
+            
+            document.getElementById('oName').innerText = name;
+            document.getElementById('oDate').innerText = date;
+            document.getElementById('oNat').innerText = nat;
+            document.getElementById('oUser').innerText = user;
+            document.getElementById('oID').innerText = id;
+
+            const lang = document.querySelector('input[name="sealLang"]:checked').value;
+            const sealDiv = document.getElementById('sealText');
+            
+            if(lang === 'ar') {
+                sealDiv.innerHTML = `
+                    <div style="font-size: 14px; color: var(--gold); font-weight: 900;">اعتماد</div>
+                    <div style="font-size: 18px; color: #fff; font-weight: 900; margin: 2px 0;">موثق</div>
+                    <div style="font-size: 11px; color: var(--gold); font-weight: 700;">ببجي موبايل</div>
+                `;
+            } else {
+                sealDiv.innerHTML = `
+                    <div style="font-size: 12px; color: var(--gold); font-weight: 900; letter-spacing: 1px;">OFFICIAL</div>
+                    <div style="font-size: 16px; color: #fff; font-weight: 900; margin: 2px 0;">VERIFIED</div>
+                    <div style="font-size: 10px; color: var(--gold); font-weight: 700;">PUBG MOBILE</div>
+                `;
+            }
+
+            document.getElementById('seal').style.display = (name || id || date) ? "flex" : "none";
+        }
+
+        function download() {
+            html2canvas(document.getElementById('capture'), { scale: 4, backgroundColor: null }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = `PUBG_License.png`;
+                link.href = canvas.toDataURL();
+                link.click();
+            });
+        }
+
+        draw();
+    </script>
+</body>
+</html>
